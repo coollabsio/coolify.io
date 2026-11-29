@@ -100,3 +100,25 @@
     @apply text-xs font-medium tracking-wide text-fg-faint uppercase;
   }
 }
+
+/* GitHub alerts (> [!NOTE] and others) from marked-alert in the changelog.
+   Outside @layer so the margin reset wins over the prose utilities. */
+.markdown-alert {
+  --alert: var(--color-fg-dim);
+  @apply my-4 rounded-r-md border-l-2 bg-white/[0.03] px-4 py-3;
+  border-color: var(--alert);
+}
+.markdown-alert > :first-child { margin-top: 0; }
+.markdown-alert > :last-child { margin-bottom: 0; }
+.markdown-alert p.markdown-alert-title {
+  @apply mb-1 flex items-center gap-2 text-sm font-medium;
+  color: var(--alert);
+}
+.markdown-alert-title svg {
+  @apply size-4 shrink-0 fill-current;
+}
+.markdown-alert-note { --alert: oklch(70% 0.14 255); }
+.markdown-alert-tip { --alert: var(--color-success); }
+.markdown-alert-important { --alert: var(--color-coollabs-light); }
+.markdown-alert-warning { --alert: var(--color-warning); }
+.markdown-alert-caution { --alert: oklch(68% 0.19 27); }

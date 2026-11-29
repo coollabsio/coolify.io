@@ -31,6 +31,7 @@
     "@tailwindcss/vite": "^4.2.4",
     "astro": "^6.2.2",
     "marked": "^17.0.5",
+    "marked-alert": "^2.1.2",
     "postcss": "^8.5.14",
     "reicon": "^1.2.5",
     "svelte": "^5.49.1",
