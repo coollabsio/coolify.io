@@ -1,0 +1,195 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import Download from "reicon/icons/Download";
+import Copy from "reicon/icons/Copy";
+import Check from "reicon/icons/Check";
+import X from "reicon/icons/X";
+
+const link =
+    "text-fg underline decoration-fg-faint underline-offset-2 transition-colors hover:decoration-fg";
+
+const logos = [
+    { name: "Color", file: "coolify-logo", bg: "bg-panel" },
+    { name: "White", file: "coolify-logo-white", bg: "bg-app" },
+    { name: "Black", file: "coolify-logo-black", bg: "bg-white" },
+];
+
+const colors = [
+    { name: "Coolify Purple", hex: "#864FFC", use: "Main color of the logo." },
+    { name: "Coolify Shadow", hex: "#452E72", use: "Shadow layer of the logo." },
+    { name: "coolLabs Purple", hex: "#6B16ED", use: "Buttons and links in the UI." },
+    { name: "Accent Yellow", hex: "#FCD452", use: "Highlights and focus states." },
+    { name: "Graphite", hex: "#0A0A0A", use: "Background." },
+    { name: "Off-white", hex: "#F2F2F2", use: "Text on dark backgrounds." },
+];
+
+const dos = [
+    "Use the logo files from this page without changes.",
+    "Keep empty space around the logo. Use at least one quarter of the logo width.",
+    "Use the white logo on dark backgrounds and the black logo on light backgrounds.",
+    'Write the name as "Coolify", with a capital C.',
+];
+
+const donts = [
+    "Do not change the colors, proportions or shape of the logo.",
+    "Do not add shadows, outlines, gradients or effects.",
+    "Do not put the logo on a busy background where it is hard to see.",
+    'Do not write "COOLIFY", "coolify" or "CoolifyIO" in running text.',
+    "Do not use the logo as part of your own logo or product name.",
+];
+---
+
+<Layout
+    title="Branding | Coolify"
+    canonicalUrl="https://coolify.io/branding"
+    description="Download the Coolify logo and learn how to use the Coolify name, colors and fonts."
+>
+    <h1
+        class="px-4 text-4xl font-semibold tracking-tight text-balance text-fg md:text-5xl"
+    >
+        Branding<span class="text-warning">.</span>
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl px-4 text-base text-pretty text-fg-dim">
+        Logos, colors and fonts for articles, videos, integrations and
+        everything else you make about Coolify.
+    </p>
+
+    <div class="mx-auto mt-16 max-w-5xl px-4 pb-16 text-left">
+        <section>
+            <h2 class="text-xl font-semibold tracking-tight text-fg">Logo</h2>
+            <p class="mt-2 text-[15px] text-fg-dim">
+                Download the logo in SVG for the web and print, or in PNG
+                (1024 × 1024) for other uses.
+            </p>
+            <div class="mt-6 grid gap-4 sm:grid-cols-3">
+                {
+                    logos.map((logo) => (
+                        <div class="card overflow-hidden">
+                            <div class={`flex aspect-[4/3] items-center justify-center ${logo.bg}`}>
+                                <img
+                                    src={`/brand/${logo.file}.svg`}
+                                    alt={`Coolify logo, ${logo.name.toLowerCase()}`}
+                                    class="size-20"
+                                    width="80"
+                                    height="80"
+                                />
+                            </div>
+                            <div class="flex items-center justify-between gap-2 border-t border-hairline p-3">
+                                <span class="text-sm font-medium text-fg">{logo.name}</span>
+                                <div class="flex gap-2">
+                                    <a href={`/brand/${logo.file}.svg`} download class="btn btn-neutral h-8 px-3 text-xs">
+                                        <Icon icon={Download} class="size-3.5" /> SVG
+                                    </a>
+                                    <a href={`/brand/${logo.file}.png`} download class="btn btn-neutral h-8 px-3 text-xs">
+                                        <Icon icon={Download} class="size-3.5" /> PNG
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section class="mt-16">
+            <h2 class="text-xl font-semibold tracking-tight text-fg">Colors</h2>
+            <p class="mt-2 text-[15px] text-fg-dim">
+                Click a color to copy its hex value.
+            </p>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {
+                    colors.map((color) => (
+                        <button
+                            type="button"
+                            data-copy={color.hex}
+                            class="card group cursor-pointer overflow-hidden text-left transition-colors hover:bg-white/[0.06] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-warning"
+                        >
+                            <div class="h-20 border-b border-hairline" style={`background:${color.hex}`} />
+                            <div class="flex items-start justify-between gap-2 p-3">
+                                <div>
+                                    <div class="text-sm font-medium text-fg">{color.name}</div>
+                                    <div class="font-mono text-xs text-fg-dim">{color.hex}</div>
+                                    <div class="mt-1 text-xs text-fg-faint">{color.use}</div>
+                                </div>
+                                <span class="text-fg-faint group-hover:text-fg" data-icon-copy>
+                                    <Icon icon={Copy} class="size-4" />
+                                </span>
+                                <span class="hidden text-success" data-icon-done>
+                                    <Icon icon={Check} class="size-4" />
+                                </span>
+                            </div>
+                        </button>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section class="mt-16">
+            <h2 class="text-xl font-semibold tracking-tight text-fg">Typography</h2>
+            <p class="mt-2 text-[15px] text-fg-dim">
+                Coolify uses <a href="https://vercel.com/font" class={link}>Geist</a>,
+                a free font family under the SIL Open Font License.
+            </p>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="card p-5">
+                    <div class="eyebrow">Geist Sans</div>
+                    <div class="mt-3 text-3xl font-semibold tracking-tight text-fg">Deploy anywhere.</div>
+                    <div class="mt-2 text-sm text-fg-dim">Headings, body text and UI.</div>
+                </div>
+                <div class="card p-5">
+                    <div class="eyebrow">Geist Mono</div>
+                    <div class="mt-3 font-mono text-2xl text-fg">docker compose up -d</div>
+                    <div class="mt-2 text-sm text-fg-dim">Code, commands and numbers.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-16">
+            <h2 class="text-xl font-semibold tracking-tight text-fg">Usage</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="card p-5">
+                    <div class="flex items-center gap-2 text-sm font-medium text-success">
+                        <Icon icon={Check} class="size-4" /> Do
+                    </div>
+                    <ul class="mt-3 space-y-2 text-sm text-fg-dim">
+                        {dos.map((item) => <li>{item}</li>)}
+                    </ul>
+                </div>
+                <div class="card p-5">
+                    <div class="flex items-center gap-2 text-sm font-medium text-error">
+                        <Icon icon={X} class="size-4" /> Don't
+                    </div>
+                    <ul class="mt-3 space-y-2 text-sm text-fg-dim">
+                        {donts.map((item) => <li>{item}</li>)}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-16 border-t border-hairline pt-8 text-[15px] text-fg-dim">
+            <p>
+                "Coolify" and the Coolify logo are trademarks of coolLabs
+                Solutions Kft. Read the <a href="/trademark" class={link}>trademark policy</a>
+                to learn which uses need permission. For questions, send an
+                email to <a href="mailto:hi@coollabs.io" class={link}>hi@coollabs.io</a>.
+            </p>
+        </section>
+    </div>
+</Layout>
+
+<script>
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(button.dataset.copy!);
+            const copyIcon = button.querySelector("[data-icon-copy]")!;
+            const doneIcon = button.querySelector("[data-icon-done]")!;
+            copyIcon.classList.add("hidden");
+            doneIcon.classList.remove("hidden");
+            setTimeout(() => {
+                copyIcon.classList.remove("hidden");
+                doneIcon.classList.add("hidden");
+            }, 1500);
+        });
+    });
+</script>
