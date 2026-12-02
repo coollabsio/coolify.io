@@ -59,8 +59,8 @@ const donts = [
         <section>
             <h2 class="text-xl font-semibold tracking-tight text-fg">Logo</h2>
             <p class="mt-2 text-[15px] text-fg-dim">
-                Download the logo in SVG for the web and print, or in PNG
-                (1024 × 1024) for other uses.
+                Download or copy the logo in SVG for the web and print, or in
+                PNG (1024 × 1024) for other uses.
             </p>
             <div class="mt-6 grid gap-4 sm:grid-cols-3">
                 {
@@ -75,15 +75,26 @@ const donts = [
                                     height="80"
                                 />
                             </div>
-                            <div class="flex items-center justify-between gap-2 border-t border-hairline p-3">
+                            <div class="border-t border-hairline p-3">
                                 <span class="text-sm font-medium text-fg">{logo.name}</span>
-                                <div class="flex gap-2">
-                                    <a href={`/brand/${logo.file}.svg`} download class="btn btn-neutral h-8 px-3 text-xs">
-                                        <Icon icon={Download} class="size-3.5" /> SVG
-                                    </a>
-                                    <a href={`/brand/${logo.file}.png`} download class="btn btn-neutral h-8 px-3 text-xs">
-                                        <Icon icon={Download} class="size-3.5" /> PNG
-                                    </a>
+                                <div class="mt-3 grid grid-cols-2 gap-2">
+                                    {["svg", "png"].map((type) => (
+                                        <div class="flex gap-1">
+                                            <a href={`/brand/${logo.file}.${type}`} download class="btn btn-neutral h-8 flex-1 px-3 text-xs">
+                                                <Icon icon={Download} class="size-3.5" /> {type.toUpperCase()}
+                                            </a>
+                                            <button
+                                                type="button"
+                                                data-copy-file={`/brand/${logo.file}.${type}`}
+                                                aria-label={`Copy ${logo.name.toLowerCase()} logo as ${type.toUpperCase()}`}
+                                                title={`Copy ${type.toUpperCase()}`}
+                                                class="btn btn-neutral h-8 px-2 text-fg-dim"
+                                            >
+                                                <span data-icon-copy><Icon icon={Copy} class="size-3.5" /></span>
+                                                <span class="hidden text-success" data-icon-done><Icon icon={Check} class="size-3.5" /></span>
+                                            </button>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         </div>
@@ -179,9 +190,21 @@ const donts = [
 </Layout>
 
 <script>
-    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    // SVG files go to the clipboard as markup text, PNG files as an image.
+    // ClipboardItem gets a promise so Safari keeps the click as the user gesture.
+    function copy(button: HTMLButtonElement) {
+        const { copy: text, copyFile: file } = button.dataset;
+        if (text) return navigator.clipboard.writeText(text);
+        const type = file!.endsWith(".png") ? "image/png" : "text/plain";
+        const blob = fetch(file!)
+            .then((response) => response.blob())
+            .then((data) => new Blob([data], { type }));
+        return navigator.clipboard.write([new ClipboardItem({ [type]: blob })]);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-copy], [data-copy-file]").forEach((button) => {
         button.addEventListener("click", async () => {
-            await navigator.clipboard.writeText(button.dataset.copy!);
+            await copy(button);
             const copyIcon = button.querySelector("[data-icon-copy]")!;
             const doneIcon = button.querySelector("[data-icon-done]")!;
             copyIcon.classList.add("hidden");
