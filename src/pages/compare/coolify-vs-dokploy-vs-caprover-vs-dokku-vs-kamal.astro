@@ -125,10 +125,10 @@ const td = "px-4 py-2.5 align-middle text-[13px] leading-5 text-fg-dim";
       <h2 class="!mt-0">Which should I pick?</h2>
       <ul>
         <li>
-          Coolify also deploys Dockerfiles and Docker Compose stacks on a single small VPS. It adds one-click services,
-          preview deployments, teams, and managing many servers.
+          Coolify also deploys Dockerfiles and Docker Compose stacks on a single small VPS and adds one-click services,
+          preview deployments, teams, and many servers.
         </li>
-        <li>Dokploy fits Swarm clustering, and its free edition has per-member permissions.</li>
+        <li>Dokploy fits Docker Swarm from a UI and per-member permissions.</li>
         <li>CapRover fits a 1 GB server and a simple UI.</li>
         <li>Dokku fits a Heroku-style git push workflow in the terminal.</li>
         <li>Kamal fits deploys from your machine or CI, with no control plane on the server.</li>
@@ -158,34 +158,6 @@ const td = "px-4 py-2.5 align-middle text-[13px] leading-5 text-fg-dim";
         <li>
           <a href="/compare/netlify-alternative">Coolify as a Netlify alternative</a>: Docker apps on your server,
           compared with Netlify's CDN, functions and managed Postgres.
-        </li>
-      </ul>
-
-      <h2>Which should you pick?</h2>
-      <ul>
-        <li>
-          <strong>You want one dashboard for apps, databases and ready-made services on one or a few servers → Coolify.</strong>
-          It also fits if you want backups, previews and team access built in, or would rather not host the dashboard
-          yourself (<a href="/pricing">Coolify Cloud</a>). New to this? See
-          <a href="/deploy-apps-on-your-own-vps">how to deploy apps on your own VPS</a>.
-        </li>
-        <li>
-          <strong>You want Docker Swarm clustering from a UI, or fine-grained permissions per member → Dokploy.</strong>
-          Its free edition lets you grant Members specific permissions. Custom roles are in Dokploy Enterprise.
-        </li>
-        <li>
-          <strong>You have a 1 GB server and want a simple UI with a single Swarm-based model → CapRover.</strong> It
-          documents a 1 GB minimum, deploys straight from your machine with <code>caprover deploy</code>, and lets you
-          edit the full NGINX config per app.
-        </li>
-        <li>
-          <strong>You like Heroku's <code>git push</code> workflow and are happy in a terminal → Dokku.</strong> It runs
-          on a single host by default and needs 1 GB. An optional k3s scheduler handles multiple nodes.
-        </li>
-        <li>
-          <strong>You want to deploy a containerized app from your laptop or CI to one or many servers, with nothing
-          extra running on them → Kamal.</strong> It uses zero-downtime deploys behind kamal-proxy, and was built for
-          Rails but works with any containerized web app.
         </li>
       </ul>
 
