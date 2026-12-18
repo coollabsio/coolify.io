@@ -23,6 +23,7 @@ export default defineConfig({
     "/hidden": "https://www.youtube.com/watch?v=GFq6wH5JR2A",
     "/philosophy": "https://coollabs.io/philosophy",
     "/compare": "/compare/coolify-vs-dokploy-vs-caprover-vs-dokku-vs-kamal",
+    "/free-heroku-alternative": "/compare/heroku-alternative",
   },
   server: {
     host: '0.0.0.0',

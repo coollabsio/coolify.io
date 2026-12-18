@@ -22,7 +22,7 @@ export const comparePages = [
     href: "/compare/heroku-alternative",
     nav: "Heroku alternative",
     label: "Coolify as a Heroku alternative",
-    blurb: "A dashboard on your VPS, compared with Heroku dynos and managed data.",
+    blurb: "Free and open-source Heroku alternatives compared, with a migration guide.",
   },
   {
     href: "/compare/netlify-alternative",
