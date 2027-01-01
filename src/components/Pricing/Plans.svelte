@@ -9,6 +9,8 @@
 
   let freq = "monthly";
   let openFAQ = null;
+  let serverHintOpen = false;
+  let serverHint;
   let communityMembers = "20k+";
 
   const faqs = [
@@ -121,6 +123,15 @@
     "absolute bottom-full z-10 mb-2 w-max max-w-xs rounded-md bg-raised px-3 py-2 text-xs font-normal whitespace-normal text-fg-dim ring-1 ring-hairline opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible";
 </script>
 
+<svelte:window
+  on:pointerdown={(event) => {
+    if (!serverHint?.contains(event.target)) serverHintOpen = false;
+  }}
+  on:keydown={(event) => {
+    if (event.key === "Escape") serverHintOpen = false;
+  }}
+/>
+
 <div class="mx-auto max-w-5xl px-4 pt-10 pb-4 text-left">
   <!-- Plan cards -->
   <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -230,14 +241,21 @@
         </ul>
         <div class="mt-5 flex items-center gap-2 text-sm text-warning">
           <Icon icon={InfoCircle} class="size-4 flex-none" />
-          <div class="group relative">
-            <span
-              class="cursor-help underline decoration-warning/50 decoration-dotted underline-offset-4"
+          <div class="group relative" bind:this={serverHint}>
+            <button
+              type="button"
+              class="cursor-help text-left underline decoration-warning/50 decoration-dotted underline-offset-4"
+              aria-expanded={serverHintOpen}
+              aria-controls="server-hint"
+              on:click={() => (serverHintOpen = !serverHintOpen)}
             >
               You need to bring your own servers
-            </span>
+            </button>
             <div
-              class="invisible absolute top-full left-0 z-10 mt-2 w-[min(336px,calc(100vw-5rem))] rounded-lg bg-raised p-4 text-sm leading-6 text-fg-dim opacity-0 ring-1 ring-hairline group-hover:visible group-hover:opacity-100"
+              id="server-hint"
+              class="{serverHintOpen
+                ? 'visible opacity-100'
+                : 'invisible opacity-0'} absolute top-full left-0 z-10 mt-2 w-[min(336px,calc(100vw-5rem))] rounded-lg bg-raised p-4 text-sm leading-6 text-fg-dim ring-1 ring-hairline group-hover:visible group-hover:opacity-100"
             >
               You need to bring your own servers from any cloud provider (such
               as
