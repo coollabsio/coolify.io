@@ -67,7 +67,8 @@ import { comparePages } from "../data/compare-pages.js";
   </div>
   <div>
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row">
-      <p class="text-xs text-fg-faint">&copy; 2026 coolLabs Solutions Kft. All rights reserved.</p>
+      <p class="text-xs text-fg-faint">&copy; <span id="copyright-year">{new Date().getFullYear()}</span> coolLabs Solutions Kft. All rights reserved.</p>
+      <script is:inline>document.getElementById("copyright-year").textContent = new Date().getFullYear();</script>
       <div class="flex items-center gap-4">
         <a href="https://x.com/heyandras" target="_blank" rel="noopener" aria-label="X" class="text-fg-faint hover:text-fg transition-colors"><svg
           class="size-4"
