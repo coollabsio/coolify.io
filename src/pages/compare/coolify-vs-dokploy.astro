@@ -5,7 +5,7 @@ import Faq from "../../components/Faq.astro";
 import TwoColTable from "../../components/TwoColTable.astro";
 import CompareCta from "../../components/CompareCta.astro";
 import CompareLinks from "../../components/CompareLinks.astro";
-import { correctionsUrl, lastVerified, pairRows } from "../../data/paas-compare.js";
+import { coolifyTemplates, dokployTemplates, correctionsUrl, lastVerified, pairRows } from "../../data/paas-compare.js";
 
 const canonical = "https://coolify.io/compare/coolify-vs-dokploy";
 const title = "Coolify vs Dokploy: features and pricing";
@@ -36,7 +36,7 @@ const faq = [
   {
     question: "Is Coolify or Dokploy better?",
     answer:
-      "It depends on the job. Both are self-hosted dashboards with Docker Compose, database backups, an API, a CLI and a managed cloud that hosts the dashboard while your apps run on your servers. Coolify has a larger published service catalog (363 templates on 2026-10-19), preview deployments on GitHub, GitLab, Bitbucket and Gitea, and a built-in MCP server. Dokploy has Docker Swarm clustering in the product, and its free edition can grant Members specific permissions.",
+      `Both support Docker Compose, database backups, an API, a CLI and a built-in MCP server. Coolify lists ${coolifyTemplates} one-click services. Dokploy lists ${dokployTemplates} templates and supports Docker Swarm clustering. Both let you set access for individual members.`,
   },
   {
     question: "Can I self-host Coolify and Dokploy for free?",
@@ -51,7 +51,7 @@ const faq = [
   {
     question: "How do Coolify Cloud and Dokploy Cloud compare?",
     answer:
-      "Both host the dashboard and leave your apps on servers you connect. On 2026-10-19, Coolify Cloud was $5/month for 2 servers, plus $3/month per extra server. Dokploy's cloud docs listed Hobby at $4.50/month per server (1 server included) and Startup at $15/month for 3 servers, with extra servers at $4.50/month. Those prices change. You still pay your server provider either way.",
+      `On ${lastVerified}, Coolify Cloud cost $5/month for two servers plus $3/month per extra server. Dokploy Connect started at $4.50/month per server. Both require your own servers. Dokploy Cloud started at $19.99/month including a managed server.`,
   },
 ];
 
@@ -87,18 +87,18 @@ const articleSchema = {
     <Prose>
       <p class="text-base md:text-lg">
         <strong>Summary:</strong> Coolify and Dokploy are both self-hosted PaaS dashboards. You install the software, deploy
-        with Docker, and the apps run on servers you control. Coolify publishes a larger one-click catalog and previews on
-        four Git providers. Dokploy has Docker Swarm built in, and its free edition can grant Members specific permissions.
+        with Docker, and the apps run on servers you control. Coolify supports pull request previews on GitHub, GitLab,
+        Bitbucket, Gitea and Forgejo. Dokploy supports automatic GitHub previews and Docker Swarm clustering.
       </p>
 
       <h2>Hosting model</h2>
       <p>
-        Self-hosted, each product runs the dashboard on your machine. Coolify Cloud and Dokploy Cloud both host that
-        dashboard for you and deploy to servers you connect over SSH. Your apps, databases and files stay on those
-        servers. Neither cloud plan replaces the server bill.
+        You can host either dashboard yourself. Coolify Cloud and Dokploy Connect host the dashboard and deploy to
+        servers you supply over SSH. You pay your server provider separately. Dokploy Cloud includes a managed server.
       </p>
       <p>
-        Coolify documents a minimum of 2 cores, 2 GB RAM and 10 GB disk. Dokploy documents 2 GB RAM and 30 GB disk.
+        Coolify documents a minimum of 2 cores, 2 GB RAM and 10 GB disk. Dokploy lists 2 GB RAM and 30 GB disk
+        for local builds, or 1 GB RAM with swap and 20 GB disk if you build elsewhere.
         Coolify's license is Apache-2.0. Dokploy is Apache-2.0 outside <code>/proprietary</code>. That folder is under
         the Dokploy Source Available License, which requires a commercial agreement for production use.
       </p>
@@ -134,11 +134,12 @@ const articleSchema = {
           roles, SSO, SCIM and audit logs are documented as Enterprise.
         </li>
         <li>
-          <strong>Dokploy Cloud:</strong> the cloud docs list Hobby at $4.50/month per server (1 server included, extra
-          servers $4.50/month) and Startup at $15/month with 3 servers included, then $4.50/month per extra server.
-          Enterprise is custom. The pricing page lists Hobby limits of 1 user, 1 organization, 2 environments, 1 volume
-          backup per application, 1 database backup and 1 scheduled job per application. Annual billing is listed at a
-          20% discount.
+          <strong>Dokploy Connect:</strong> Hobby costs $4.50/month per server. Startup costs $15/month for three
+          servers, plus $4.50/month per extra server. Annual billing saves 20%.
+        </li>
+        <li>
+          <strong>Dokploy Cloud:</strong> Monthly prices include the server. Hobby costs $19.99, Starter $39.99,
+          Pro $79.99 and Business $159.99. Enterprise pricing is custom.
           (<a href="https://docs.dokploy.com/docs/core/cloud">Dokploy Cloud docs</a>,
           <a href="https://dokploy.com/pricing">dokploy.com/pricing</a>)
         </li>
@@ -148,14 +149,14 @@ const articleSchema = {
       <ul>
         <li>
           <strong>Choose Coolify</strong> when you want one dashboard for apps, databases and the one-click catalog,
-          preview deployments on GitHub, GitLab, Bitbucket and Gitea, and a built-in MCP server. Plan on your own load
+          preview deployments on GitHub, GitLab, Bitbucket, Gitea and Forgejo, and a built-in MCP server. Plan on your own load
           balancer if you spread one app across servers. Compose apps and apps with persistent storage can't use that
-          multi-server deploy yet. Roles are team-wide: Owner, Admin and Member.
+          multi-server deploy yet. You can set member access by project, environment or resource.
         </li>
         <li>
           <strong>Choose Dokploy</strong> when you want Docker Swarm from the UI, or member permissions you can set
-          individually in the free edition. Preview deployments are documented for GitHub. The template catalog doesn't
-          publish a count. Enterprise is where Dokploy documents custom roles, SSO, SCIM and audit logs.
+          individually in the free edition. Dokploy can preview GitHub pull requests automatically. You can also
+          preview branches and image tags manually. Enterprise adds custom roles, SSO, SCIM and audit logs.
         </li>
       </ul>
     </Prose>

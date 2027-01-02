@@ -5,7 +5,7 @@ import Faq from "../../components/Faq.astro";
 import TwoColTable from "../../components/TwoColTable.astro";
 import CompareCta from "../../components/CompareCta.astro";
 import CompareLinks from "../../components/CompareLinks.astro";
-import { correctionsUrl, lastVerified } from "../../data/paas-compare.js";
+import { coolifyBackups, coolifyDatabases, coolifyTemplates, correctionsUrl, lastVerified } from "../../data/paas-compare.js";
 
 const canonical = "https://coolify.io/compare/netlify-alternative";
 const title = "Coolify: open-source Netlify alternative";
@@ -21,19 +21,19 @@ const rows = [
   },
   {
     feature: "What you can run",
-    left: "Web apps, APIs, Docker Compose stacks, databases and 363 one-click service templates (count on 2026-10-19). Builds use Nixpacks, Railpack, a Dockerfile, Compose, or a prebuilt image.",
+    left: `Web apps, APIs, Docker Compose stacks, databases and ${coolifyTemplates} one-click service templates as of ${lastVerified}. Use Nixpacks, Railpack, a Dockerfile, Compose or a prebuilt image.`,
     right:
-      "Sites and apps from Git, Netlify Functions, and Netlify Database (managed Postgres). Functions deploy with the site and are immutable per deploy. The docs describe this as full-stack, without a server to manage.",
+      "Sites and apps from Git, Netlify Functions and managed Postgres. Functions ship with each deploy. Netlify Server (early access) runs long-lived Node.js processes and supports WebSockets.",
   },
   {
     feature: "Git and previews",
-    left: "GitHub, GitLab, Bitbucket and Gitea, with preview deployments on each.",
+    left: "GitHub, GitLab, Bitbucket, Gitea and Forgejo, with preview deployments on each.",
     right:
-      "Deploy Previews for pull and merge requests from GitHub, GitLab, Bitbucket, Azure DevOps and Cursor Origin. The Free plan lists unlimited deploy previews.",
+      "Deploy Previews for pull and merge requests from GitHub, GitLab, Bitbucket, Azure DevOps, and Grok Origin. Netlify also builds a preview for each Change in an Entire repository. The Free plan lists unlimited deploy previews.",
   },
   {
     feature: "Databases",
-    left: "PostgreSQL, MySQL, MariaDB, MongoDB, Redis, KeyDB, Dragonfly and ClickHouse on your server, with scheduled backups to S3-compatible storage. You operate them.",
+    left: `${coolifyDatabases} on your server. ${coolifyBackups}`,
     right:
       "Netlify Database is managed Postgres. Production uses the main database. Each deploy preview gets a database branch copied from production at creation. Docs say it is on credit-based plans, and compute and bandwidth use credits.",
   },
@@ -45,9 +45,9 @@ const rows = [
   {
     feature: "Pricing",
     hint: `checked ${lastVerified}`,
-    left: "Self-hosted is free, with the same features as Cloud. Coolify Cloud is $5/month for 2 servers, plus $3/month per extra server. You pay the server provider separately. Deploys are included in that, with no credit meter.",
+    left: "Self-hosted is free, with the same features as Cloud. Coolify Cloud is $5/month for 2 servers, plus $3/month per extra server. You pay the server provider separately. Deployments are unlimited.",
     right:
-      "Free is $0 with 300 credits. Personal is $9/month with 1,000 credits. Pro is $20/month, unlimited members, 3,000 credits. Enterprise is custom. Production deploys are listed at 15 credits each, bandwidth at 20 credits per GB.",
+      "Free is $0 with 300 credits. Personal is $9/month with 1,000 credits. Pro starts at $20/month with unlimited members and 3,000 credits. Enterprise is custom. Each successful production deploy costs 15 credits. Bandwidth costs 20 credits per GB.",
   },
   {
     feature: "What you operate",
@@ -70,12 +70,12 @@ const faq = [
   {
     question: "Does Coolify have deploy previews?",
     answer:
-      "Yes. Coolify preview deployments are documented for GitHub, GitLab, Bitbucket and Gitea. Netlify builds a Deploy Preview for pull and merge requests from GitHub, GitLab, Bitbucket, Azure DevOps and Cursor Origin, and its Free plan lists unlimited deploy previews.",
+      "Yes. Coolify preview deployments are documented for GitHub, GitLab, Bitbucket, Gitea and Forgejo. Netlify includes unlimited Deploy Previews on its Free plan.",
   },
   {
     question: "How does pricing compare?",
     answer:
-      "On 2026-10-19, Netlify Free included 300 credits, Personal was $9/month with 1,000 credits, and Pro was $20/month with 3,000 credits. Deploys and bandwidth spend credits. Self-hosted Coolify was free. Coolify Cloud was $5/month for 2 servers plus $3/month per extra server, and the server bill is separate. Confirm both pricing pages, because credits and plan prices change.",
+      `On ${lastVerified}, Netlify Free included 300 monthly credits. Personal cost $9/month for 1,000 credits. Pro started at $20/month for 3,000 credits. Successful production deploys and bandwidth use credits. Preview deploys do not incur the production deploy charge. Self-hosted Coolify was free. Coolify Cloud cost $5/month for two servers plus $3/month per extra server. You pay for the servers separately.`,
   },
 ];
 
@@ -166,10 +166,14 @@ const articleSchema = {
       <h2>Sources</h2>
       <p>Checked {lastVerified}, from public pages:</p>
       <ul>
-        <li><a href="https://www.netlify.com/pricing/">netlify.com/pricing</a>: plans, credits, deploy previews, custom domains with SSL, database and blob.</li>
-        <li><a href="https://docs.netlify.com/deploy/deploy-types/deploy-previews/">Deploy Previews</a>: GitHub, GitLab, Bitbucket, Azure DevOps, Cursor Origin.</li>
+        <li><a href="https://www.netlify.com/pricing/">netlify.com/pricing</a>: plans, credits, deploy previews and Netlify Server.</li>
+        <li><a href="https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/">Free HTTPS and certificate renewal</a>.</li>
+        <li><a href="https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/">Netlify credit rates</a>.</li>
+        <li><a href="https://docs.netlify.com/deploy/deploy-types/deploy-previews/">Deploy Previews</a>: GitHub, GitLab, Bitbucket, Azure DevOps, Grok Origin and Entire.</li>
         <li><a href="https://docs.netlify.com/build/functions/overview/">Functions overview</a>.</li>
         <li><a href="https://docs.netlify.com/build/data-and-storage/netlify-database/">Netlify Database</a>: managed Postgres and a database branch per deploy preview.</li>
+        <li><a href="https://coolify.io/docs/databases/">Coolify database engines and scheduled backups</a>.</li>
+        <li><a href="https://coolify.io/docs/applications/sources/gitea">Gitea and Forgejo previews</a>.</li>
         <li><a href="https://coolify.io/pricing">coolify.io/pricing</a>.</li>
         <li><a href="https://coolify.io/docs/start-with-self-hosted">Coolify server requirements</a>.</li>
         <li><a href="https://coolify.io/services">Coolify one-click services</a>.</li>

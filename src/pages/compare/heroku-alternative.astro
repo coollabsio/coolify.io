@@ -94,7 +94,7 @@ const rows = [
   {
     feature: "Deploy on git push",
     cells: [
-      ["yes", "GitHub, GitLab, Bitbucket, Gitea"],
+      ["yes", "GitHub, GitLab, Bitbucket, Gitea, Forgejo"],
       ["yes", "Heroku remote or GitHub"],
       ["yes", "git push to the server"],
       ["yes", "via webhook"],
@@ -118,7 +118,7 @@ const rows = [
   {
     feature: "Databases",
     cells: [
-      ["yes", "8 engines, you operate them"],
+      ["yes", "9 engines (SQLite is experimental), you operate them"],
       ["yes", "managed, paid plans"],
       ["partial", "datastore plugins"],
       ["partial", "one-click apps"],
@@ -130,11 +130,11 @@ const rows = [
   {
     feature: "Pull request previews",
     cells: [
-      ["yes", "GitHub, GitLab, Bitbucket, Gitea"],
+      ["yes", "GitHub, GitLab, Bitbucket, Gitea, Forgejo"],
       ["yes", "Review Apps (GitHub)"],
       ["partial", "via GitHub Action"],
       [null, ""],
-      ["partial", "GitHub only"],
+      ["partial", "automatic for GitHub, manual for other providers"],
       ["yes", ""],
       ["yes", ""],
     ],
@@ -162,7 +162,7 @@ const faq = [
   {
     question: "What is the best free Heroku alternative?",
     answer:
-      "If you can run a small Linux server, self-host Coolify, Dokku, CapRover or Dokploy. The software is free and you pay only for the server. Coolify adds a web dashboard, previews on four Git providers and 360+ one-click services. If you do not want a server, Render and Railway have free tiers that sleep when idle.",
+      "If you can run a small Linux server, self-host Coolify, Dokku, CapRover or Dokploy. The software is free and you pay only for the server. Coolify adds a web dashboard, previews on five Git providers and 360+ one-click services. If you do not want a server, Render and Railway have free tiers that sleep when idle.",
   },
   {
     question: "Is Coolify really free?",
@@ -182,7 +182,7 @@ const faq = [
   {
     question: "Does Coolify use git push the way Heroku does?",
     answer:
-      "Coolify deploys from GitHub, GitLab, Bitbucket and Gitea when you push to a branch. A GitHub App, GitHub Actions or a webhook starts the deploy. There is no Heroku-style Git remote on the server.",
+      "Coolify deploys from GitHub, GitLab, Bitbucket, Gitea and Forgejo when you push to a branch. A GitHub App, GitHub Actions or a webhook starts the deploy. There is no Heroku-style Git remote on the server.",
   },
   {
     question: "Can I move my Heroku Postgres database to Coolify?",
@@ -370,7 +370,7 @@ const td = "px-3 py-2.5 align-top text-[13px] leading-5 text-fg-dim";
       <h2 id="migrate">Migrate from Heroku</h2>
       <ol>
         <li>
-          <strong>Git push deploys.</strong> Connect your repo from GitHub, GitLab, Bitbucket or Gitea. A GitHub App,
+          <strong>Git push deploys.</strong> Connect your repo from GitHub, GitLab, Bitbucket, Gitea or Forgejo. A GitHub App,
           GitHub Actions or a webhook <a href="https://coolify.io/docs/applications/sources/github/auto-deploy">deploys
           on push</a>. There is no Heroku Git remote.
         </li>

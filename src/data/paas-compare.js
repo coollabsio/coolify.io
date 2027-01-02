@@ -1,7 +1,11 @@
 // Shared, sourced comparison data for the self-hosted PaaS pages.
 // Cell text is drafted from each project's public docs. `src` codes map to `sources`.
 
-export const lastVerified = "2026-10-19";
+export const lastVerified = "2027-01-02";
+export const coolifyTemplates = 376;
+export const dokployTemplates = "953+";
+export const coolifyDatabases = "PostgreSQL, MySQL, MariaDB, MongoDB, Redis, KeyDB, Dragonfly, ClickHouse and experimental SQLite";
+export const coolifyBackups = "Scheduled backups to S3-compatible storage support PostgreSQL, MySQL, MariaDB, MongoDB, ClickHouse and SQLite. Redis, KeyDB and Dragonfly need separate backup tools.";
 export const correctionsUrl = "https://github.com/coollabsio/coolify.io/issues";
 
 export const tools = [
@@ -50,19 +54,19 @@ export const rows = [
     cells: [
       cell(YES, "", "", ["C3"]),
       cell(YES, "", "", ["D1"]),
-      cell(PARTIAL, "experimental subset", "CapRover deploys \"a supported subset of Docker Compose\" from the dashboard. The docs call it \"still experimental\". Fields like `build`, `networks`, `secrets` and `deploy` are ignored.", ["R3"]),
+      cell(PARTIAL, "experimental subset", "CapRover imports selected Compose fields into CapRover apps. It does not run the full Compose file.", ["R3"]),
       cell(UNDOCUMENTED, "", "Dokku's deployment methods are git push, `git:sync`, archives and images. We found no Compose deployment method in its docs.", ["DK6", "DK17"]),
       cell(NO, "", "Kamal deploys one app image per service. Supporting containers (databases, caches) are \"accessories\" defined in `deploy.yml`.", ["KM5"]),
     ],
   },
   {
     feature: "Git providers",
-    hint: "GitHub, GitLab, Bitbucket, Gitea",
+    hint: "Examples of supported providers",
     group: "Deploying",
     cells: [
-      cell(YES, "GitHub, GitLab, Bitbucket and Gitea integrations", "", ["C11"]),
-      cell(YES, "GitHub, GitLab, Bitbucket and Gitea integrations", "", ["D7"]),
-      cell(PARTIAL, "webhook + repo credentials (GitHub); webhook (GitLab, Bitbucket); generic webhook (Gitea)", "CapRover auto-deploys by storing repo credentials or an SSH key and giving you a webhook URL. Its docs show GitHub and Bitbucket, and say \"GitLab and Others\" work the same way if they send a POST webhook. There is no OAuth/app-style integration.", ["R5"]),
+      cell(YES, "GitHub, GitLab, Bitbucket, Gitea and Forgejo", "", ["C11"]),
+      cell(YES, "GitHub, GitLab, Bitbucket, Gitea and Azure DevOps", "", ["D7"]),
+      cell(PARTIAL, "Git push webhook", "Set the repository URL, branch and credentials in CapRover. Add the generated webhook URL to the Git provider.", ["R5"]),
       cell(PARTIAL, "generic Git (all four)", "Dokku accepts `git push` from anywhere and can pull from any repo with `git:sync` (plus `git:auth` for private servers). There is no provider-specific integration.", ["DK6"]),
       cell(NO, "deploys from your checkout (all four)", "Kamal builds the version you have checked out and pushes it through a registry. It doesn't connect to Git hosts. Use your CI to run it on push.", ["KM2"]),
     ],
@@ -72,8 +76,8 @@ export const rows = [
     hint: "per PR",
     group: "Deploying",
     cells: [
-      cell(YES, "GitHub, GitLab, Bitbucket, Gitea", "", ["C12"]),
-      cell(YES, "GitHub", "Dokploy's docs describe previews as \"specifically designed for applications with GitHub integration\".", ["D8"]),
+      cell(YES, "GitHub, GitLab, Bitbucket, Gitea and Forgejo", "", ["C12", "C11"]),
+      cell(YES, "GitHub pull requests", "Dokploy can create previews automatically for GitHub pull requests. Use the dashboard or API to preview a branch from any connected Git provider or a Docker image tag.", ["D8"]),
       cell(UNDOCUMENTED),
       cell(PARTIAL, "via official GitHub Action", "Dokku's official GitHub Action has `review-apps:create` / `review-apps:destroy`. GitHub only.", ["DK12"]),
       cell(UNDOCUMENTED),
@@ -85,8 +89,8 @@ export const rows = [
     cells: [
       cell(YES, "to retained images", "A Coolify rollback redeploys an older image still retained on the server. It doesn't undo database migrations.", ["C13"]),
       cell(YES, "Swarm auto-rollback + registry-based", "", ["D9"]),
-      cell(YES, "one click from history", "CapRover's rollback rebuilds and deploys the selected version's image. It doesn't revert environment variables or other app config.", ["R5"]),
-      cell(PARTIAL, "no rollback command; keep old images", "We found no rollback command in Dokku's docs. They mention keeping prior images \"for manual rollback\" by disabling image cleanup. The k3s scheduler has a `rollback-on-failure` setting.", ["DK7", "DK3"]),
+      cell(YES, "retained images", "On a single server, CapRover can deploy a retained image from Deployment History. App settings and environment variables stay unchanged.", ["R1"]),
+      cell(PARTIAL, "manual rollback", "Dokku can retain previous images for manual rollback if you disable image cleanup.", ["DK7"]),
       cell(YES, "`kamal rollback`", "", ["KM4"]),
     ],
   },
@@ -94,9 +98,9 @@ export const rows = [
     feature: "One-click services / templates",
     group: "Deploying",
     cells: [
-      cell(YES, "360+", "363 templates in Coolify's one-click service catalog (`templates/service-templates.json`) on 2026-10-19. Browse them on coolify.io/services.", ["C16"]),
-      cell(YES, "count not published", "Dokploy offers \"open-source templates (Plausible, Pocketbase, Calcom, etc.) with a single click\". We couldn't find a published total.", ["D2"]),
-      cell(YES, "\"dozens\"", "CapRover's homepage says \"dozens of popular services\". A community-maintained directory is also available.", ["R1", "R7"]),
+      cell(YES, `${coolifyTemplates} templates`, `Coolify listed ${coolifyTemplates} one-click services on ${lastVerified}.`, ["C16"]),
+      cell(YES, `${dokployTemplates} templates`, `Dokploy listed ${dokployTemplates} one-click templates on ${lastVerified}.`, ["D20"]),
+      cell(YES, "300+ apps", "CapRover lists 375 verified manifests in its community catalog.", ["R1", "R7"]),
       cell(NO, "no catalog (plugins instead)", "", ["DK10"]),
       cell(NO),
     ],
@@ -140,8 +144,8 @@ export const rows = [
     group: "Infrastructure",
     cells: [
       val("2 GB RAM", "2 cores, 2 GB RAM, 10 GB disk", "", ["C2"]),
-      val("2 GB RAM", "2 GB RAM, 30 GB disk", "", ["D3"]),
-      val("1 GB RAM", "", "CapRover: \"512MB RAM might not be enough\" because builds can use a lot of memory. Most providers offer 1 GB at the low end. CapRover's own comparison page states a 1 GB minimum.", ["R2", "R13"]),
+      val("1 GB RAM with swap", "1 GB RAM with swap and 20 GB disk for prebuilt images or separate builds", "For a few apps built and run on the same server, Dokploy lists 2 GB RAM and 30 GB disk.", ["D3"]),
+      val("1 GiB RAM", "1 GiB RAM and 5 GiB free disk space", "", ["R1", "R2", "R13"]),
       val("1 GB RAM", "1 GB RAM (Docker scheduler); 2 GB per node (k3s)", "", ["DK2"]),
       val("None stated", "none stated (runs from your machine)", "", ["KM2"]),
     ],
@@ -151,8 +155,8 @@ export const rows = [
     group: "Infrastructure",
     cells: [
       cell(YES, "Coolify Cloud", "$5/month for 2 servers, +$3/month per extra server. Same features as self-hosted. Apps run on your servers.", ["C26"]),
-      cell(YES, "Dokploy Cloud", "Hobby plan: $4.50/month per server (1 user, 1 organization, 2 environments, some limits). Startup plan from $15/month. Enterprise on request.", ["D18", "D21"]),
-      cell(NO, "paid Pro plan, self-hosted", "CapRover Pro (paid plans) adds \"build status notifications\", login alerts and two-factor auth. We found no managed hosting offering.", ["R9"]),
+      cell(YES, "Dokploy Cloud or Connect", "Cloud includes a managed server from $19.99/month. Connect uses your servers. Hobby costs $4.50/month per server. Startup costs $15/month for three servers and $4.50/month per extra server.", ["D18", "D21"]),
+      cell(NO, "paid Pro plan, self-hosted", "CapRover Pro (paid plans) adds build notifications, login alerts and two-factor auth. We found no managed hosting offering.", ["R9"]),
       cell(NO, "Pro is a self-hosted lifetime license", "\"Dokku Pro isn't a hosted service.\"", ["DK14"]),
       cell(NO, "none found"),
     ],
@@ -161,8 +165,8 @@ export const rows = [
     feature: "Databases",
     group: "Data",
     cells: [
-      cell(YES, "8 engines, one click", "PostgreSQL, MySQL, MariaDB, MongoDB, Redis, KeyDB, Dragonfly, ClickHouse.", ["C1"]),
-      cell(YES, "6 engines", "MySQL, PostgreSQL, MongoDB, MariaDB, libsql, Redis.", ["D2"]),
+      cell(YES, "9 engines including experimental SQLite", `${coolifyDatabases}.`, ["C29"]),
+      cell(YES, "6 engines", "MySQL, PostgreSQL, MongoDB, MariaDB, libSQL, Redis.", ["D2"]),
       cell(PARTIAL, "via one-click apps", "", ["R7"]),
       cell(PARTIAL, "official datastore plugins", "Official Dokku datastore plugins include Postgres, MySQL, MariaDB, Mongo, Redis and others.", ["DK10"]),
       cell(PARTIAL, "\"accessories\" you configure", "Kamal accessories are containers you define (image, host, volumes). They aren't updated on deploy and get no zero-downtime deploys.", ["KM5"]),
@@ -172,9 +176,9 @@ export const rows = [
     feature: "Scheduled database backups to S3",
     group: "Data",
     cells: [
-      cell(YES, "", "", ["C14"]),
-      cell(YES, "", "", ["D1"]),
-      cell(NO, "", "CapRover's backup covers the CapRover instance \"except images and volumes\". For volumes \"you have to use a custom solution\". The docs call the feature experimental.", ["R6"]),
+      cell(YES, "6 engines", coolifyBackups, ["C14"]),
+      cell(YES, "all engines except Redis", "", ["D1", "D22"]),
+      cell(NO, "", "CapRover backs up its configuration directory. You must back up application databases and volumes separately.", ["R6"]),
       cell(PARTIAL, "plugin commands", "Done with plugin commands. For example, `postgres:backup-auth` sets up S3 credentials, `postgres:backup <service> <bucket>` uploads a backup, and `postgres:backup-schedule` schedules one.", ["DK11"]),
       cell(UNDOCUMENTED),
     ],
@@ -184,8 +188,8 @@ export const rows = [
     group: "Data",
     cells: [
       cell(YES, "since v4.3.0", "Scheduled backups of volume and directory mounts, stored locally or on S3-compatible storage, with retention controls. Added in v4.3.0.", ["C15"]),
-      cell(YES, "named volumes", "Docker named volumes only, not bind mounts. Stored on S3 destinations. The Hobby Cloud plan allows 1 volume backup per application.", ["D10", "D18"]),
-      cell(NO, "", "CapRover's backup covers the CapRover instance \"except images and volumes\". For volumes \"you have to use a custom solution\". The docs call the feature experimental.", ["R6"]),
+      cell(YES, "named volumes", "Dokploy backs up Docker named volumes to S3 destinations. Bind mounts are excluded.", ["D10"]),
+      cell(NO, "", "CapRover backs up its configuration directory. You must back up application databases and volumes separately.", ["R6"]),
       cell(UNDOCUMENTED),
       cell(UNDOCUMENTED),
     ],
@@ -194,7 +198,7 @@ export const rows = [
     feature: "Role-based permissions",
     group: "Team & license",
     cells: [
-      cell(PARTIAL, "Owner/Admin/Member, team-wide", "Owner, Admin and Member (Member is read-only), applied per team. There are no project-level permissions.", ["C10"]),
+      cell(YES, "team roles and member permissions", "Members have read access by default. Owners and Admins can change a Member’s access for specific projects, environments and resources.", ["C10"]),
       cell(YES, "per-member permissions; custom roles in Enterprise", "Free edition: Owner, Admin and Member, where Members get specific permissions (create/delete projects, services, environments, Docker/Traefik/API access and more). Enterprise adds custom roles.", ["D5", "D6"]),
       cell(UNDOCUMENTED),
       cell(UNDOCUMENTED),
@@ -237,7 +241,7 @@ export const rows = [
     cells: [
       cell(YES, "server + container metrics", "Sentinel reports server and container health. Metrics add CPU and memory history. Threshold alerts and long-term retention need an external tool.", ["C17"]),
       cell(YES, "", "", ["D15"]),
-      cell(YES, "via NetData", "\"You can enable NetData which is a server monitoring tool\".", ["R8"]),
+      cell(YES, "via NetData", "Enable NetData in the dashboard to monitor CPU, memory, disk and network activity.", ["R8"]),
       cell(UNDOCUMENTED, "community plugins", "", ["DK10"]),
       cell(UNDOCUMENTED),
     ],
@@ -247,7 +251,7 @@ export const rows = [
     cells: [
       cell(YES, "", "", ["C18"]),
       cell(YES, "", "", ["D2"]),
-      cell(PARTIAL, "paid Pro plan", "CapRover Pro (paid plans) adds \"build status notifications\", login alerts and two-factor auth. We found no managed hosting offering.", ["R9"]),
+      cell(PARTIAL, "paid Pro plan", "CapRover Pro (paid plans) adds build notifications, login alerts and two-factor auth. We found no managed hosting offering.", ["R9"]),
       cell(PARTIAL, "community plugins", "The community plugin list includes Slack and Telegram notification plugins.", ["DK10"]),
       cell(PARTIAL, "via hooks", "Kamal hooks (`pre-deploy`, `post-deploy` and others) run your own scripts, which you can use to send notifications.", ["KM9"]),
     ],
@@ -337,7 +341,7 @@ export const rows = [
     note: "Community projects exist and are labeled unofficial or early-stage: `ivan-saorin/caprover-mcp` (\"Unofficial CapRover MCP Integration\") and `dokku-mcp/dokku-mcp` (\"not recommended for production use\"). We found no official MCP server on caprover.com, dokku.com or kamal-deploy.org.",
     cells: [
       cell(YES, "built in", "Built-in MCP endpoint at `https://<your-coolify>/mcp`. It uses team-scoped API tokens.", ["C25", "C1"]),
-      cell(YES, "official package", "`Dokploy/mcp`, \"The Official MCP package for Dokploy\".", ["D17"]),
+      cell(YES, "built in", "Dokploy serves MCP at `/api/mcp` with account sign-in. The standalone `@dokploy/mcp` package uses an API key.", ["D17"]),
       cell(NO, "community only", "", ["X1"]),
       cell(NO, "community only", "", ["X2"]),
       cell(NO, "none found"),
@@ -374,6 +378,7 @@ export const sources = {
   C26: ["https://coolify.io/pricing"],
   C27: ["https://github.com/coollabsio/coolify/blob/main/LICENSE"],
   C28: ["https://coolify.io/docs/core/infrastructure/servers/add-server"],
+  C29: ["https://coolify.io/docs/databases/"],
   D1: ["https://docs.dokploy.com/docs/core/features"],
   D2: ["https://github.com/dokploy/dokploy"],
   D3: ["https://docs.dokploy.com/docs/core/installation"],
@@ -390,22 +395,24 @@ export const sources = {
   D14: ["https://docs.dokploy.com/docs/core/remote-servers/build-server"],
   D15: ["https://docs.dokploy.com/docs/core/monitoring"],
   D16: ["https://docs.dokploy.com/docs/core/multi-tenancy"],
-  D17: ["https://github.com/Dokploy/mcp"],
+  D17: ["https://docs.dokploy.com/docs/core/mcp", "https://github.com/Dokploy/mcp"],
   D18: ["https://dokploy.com/pricing"],
-  D19: ["https://github.com/Dokploy/dokploy/blob/canary/LICENSE.MD"],
+  D19: ["https://github.com/Dokploy/dokploy/blob/canary/LICENSE.MD", "https://github.com/Dokploy/dokploy/blob/canary/LICENSE_PROPRIETARY.md"],
+  D20: ["https://dokploy.com/templates"],
   D21: ["https://docs.dokploy.com/docs/core/cloud"],
+  D22: ["https://docs.dokploy.com/docs/core/databases"],
   R1: ["https://caprover.com/"],
   R2: ["https://caprover.com/docs/get-started"],
-  R3: ["https://caprover.com/docs/docker-compose"],
-  R4: ["https://caprover.com/docs/app-scaling-and-cluster"],
-  R5: ["https://caprover.com/docs/deployment-methods"],
-  R6: ["https://caprover.com/docs/backup-and-restore"],
+  R3: ["https://caprover.com/docs/deployments/other/docker-compose"],
+  R4: ["https://caprover.com/docs/scaling"],
+  R5: ["https://caprover.com/docs/deployments", "https://caprover.com/docs/deployments/git"],
+  R6: ["https://caprover.com/docs/server/backup"],
   R7: ["https://caprover.com/docs/one-click-apps"],
-  R8: ["https://caprover.com/docs/resource-monitoring"],
-  R9: ["https://caprover.com/docs/troubleshooting-pro"],
-  R10: ["https://caprover.com/docs/ci-cd-integration"],
+  R8: ["https://caprover.com/docs/server/netdata"],
+  R9: ["https://caprover.com/docs/server"],
+  R10: ["https://caprover.com/docs/deployments/ci-cd"],
   R11: ["https://github.com/caprover/caprover/blob/master/LICENSE"],
-  R12: ["https://caprover.com/docs/nginx-customization"],
+  R12: ["https://caprover.com/docs/domains/advanced-nginx"],
   R13: ["https://caprover.com/compare/"],
   DK1: ["https://dokku.com/"],
   DK2: ["https://dokku.com/docs/getting-started/installation/"],

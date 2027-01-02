@@ -5,6 +5,8 @@ import Faq from "../../components/Faq.astro";
 
 import {
   lastVerified,
+  coolifyTemplates,
+  dokployTemplates,
   correctionsUrl,
   tools,
   groups,
@@ -60,22 +62,22 @@ const faq = [
   {
     question: "Is Coolify or Dokploy better?",
     answer:
-      "It depends on what you need. Both are open-source dashboards with Compose support, backups, previews, an API, a CLI and a managed cloud. Coolify offers more one-click services, previews on four Git providers and a built-in MCP server. Dokploy has Docker Swarm clustering built in and per-member permissions in its free edition.",
+      `It depends on what you need. Both are dashboards with Compose support, backups, previews, per-member access, an API, a CLI, a built-in MCP server and a managed cloud. Coolify has automatic pull request previews on GitHub, GitLab, Bitbucket, Gitea and Forgejo, and an audit log in every edition. Dokploy has Docker Swarm clustering built in and a larger template catalog (${dokployTemplates}, compared with ${coolifyTemplates}).`,
   },
   {
     question: "Which of these runs on the smallest server?",
     answer:
-      "Kamal adds no control plane, because it runs from your machine. Of the server-side tools, CapRover and Dokku document 1 GB RAM. Coolify and Dokploy document 2 GB.",
+      "Kamal adds no control plane, because it runs from your machine. Of the server-side tools, CapRover and Dokku document 1 GB RAM. Dokploy documents 1 GB with swap if you build elsewhere, and 2 GB for local builds. Coolify documents 2 GB.",
   },
   {
-    question: "Does Coolify support GitLab, Bitbucket and Gitea, and volume backups?",
+    question: "Does Coolify support GitLab, Bitbucket, Gitea and Forgejo, and volume backups?",
     answer:
-      "Yes. Coolify integrates with GitHub, GitLab, Bitbucket and Gitea for deploys and preview deployments. Scheduled volume and directory-mount backups (local or S3) were added in v4.3.0.",
+      "Yes. Coolify integrates with GitHub, GitLab, Bitbucket, Gitea and Forgejo for deploys and preview deployments. Scheduled volume and directory-mount backups (local or S3) were added in v4.3.0.",
   },
   {
     question: "Which tools have a managed cloud version?",
     answer:
-      "Coolify Cloud and Dokploy Cloud both host the dashboard while your apps run on your own servers. CapRover Pro and Dokku Pro are paid add-ons, not hosting, and Kamal has no paid offering.",
+      "Coolify Cloud and Dokploy Connect host the dashboard while your apps run on your own servers. Dokploy Cloud includes a managed server. CapRover Pro and Dokku Pro are paid add-ons, not hosting, and Kamal has no paid offering.",
   },
   {
     question: "Which ones support Docker Compose?",
@@ -128,7 +130,7 @@ const td = "px-4 py-2.5 align-middle text-[13px] leading-5 text-fg-dim";
           Coolify also deploys Dockerfiles and Docker Compose stacks on a single small VPS and adds one-click services,
           preview deployments, teams, and many servers.
         </li>
-        <li>Dokploy fits Docker Swarm from a UI and per-member permissions.</li>
+        <li>Dokploy fits Docker Swarm from a UI and a large template catalog.</li>
         <li>CapRover fits a 1 GB server and a simple UI.</li>
         <li>Dokku fits a Heroku-style git push workflow in the terminal.</li>
         <li>Kamal fits deploys from your machine or CI, with no control plane on the server.</li>
@@ -136,9 +138,8 @@ const td = "px-4 py-2.5 align-middle text-[13px] leading-5 text-fg-dim";
 
       <p class="text-base md:text-lg">
         <strong>Summary:</strong> Coolify, Dokploy and CapRover are self-hosted PaaS dashboards; Dokku is a CLI-first,
-        Heroku-style PaaS, and Kamal deploys from your own machine with no control plane on the server. Coolify has the
-        broadest built-in feature set, Dokploy is stronger for Docker Swarm clustering and per-member permissions, and
-        CapRover and Dokku run on less RAM.
+        Heroku-style PaaS, and Kamal deploys from your own machine with no control plane on the server. Coolify and Dokploy have the broadest
+        built-in feature sets. Dokploy is stronger for Docker Swarm clustering, and CapRover and Dokku run on less RAM.
       </p>
 
       <h2>Head-to-head pages</h2>
@@ -274,12 +275,11 @@ const td = "px-4 py-2.5 align-middle text-[13px] leading-5 text-fg-dim";
           need your own load balancer and don't yet cover Compose apps or apps with persistent storage.
         </li>
         <li>
-          <strong>Permissions:</strong> Dokploy lets you grant Members specific permissions in its free edition.
-          Coolify's roles are team-wide.
+          <strong>Templates:</strong> Dokploy lists {dokployTemplates} one-click templates. Coolify lists {coolifyTemplates}.
         </li>
         <li>
           <strong>Footprint:</strong> CapRover and Dokku document 1 GB minimums, and Kamal adds no control plane to your
-          servers. Coolify documents 2 GB.
+          servers. Dokploy documents 1 GB with swap if you build elsewhere. Coolify documents 2 GB.
         </li>
         <li>
           <strong>Workflow fit:</strong> Dokku is the closest to Heroku's <code>git push</code>. Kamal is the most direct
@@ -291,31 +291,30 @@ const td = "px-4 py-2.5 align-middle text-[13px] leading-5 text-fg-dim";
       <h2>Coolify</h2>
       <p>
         An open-source (Apache-2.0), self-hostable alternative to Vercel, Heroku, Netlify and Railway. You get a web
-        dashboard for apps, databases and <a href="/services">360+ one-click services</a> on any server you can reach
-        over SSH. It has built-in database and volume backups to S3, preview deployments for GitHub, GitLab, Bitbucket
-        and Gitea, team roles, an audit log, an API, a CLI and an MCP server. You self-host it for free with every
+        dashboard for apps, databases and <a href="/services">{coolifyTemplates} one-click services</a> on any server you can reach
+        over SSH. It has built-in database and volume backups to S3, preview deployments for GitHub, GitLab, Bitbucket,
+        Gitea and Forgejo, team roles with per-member access, an audit log, an API, a CLI and an MCP server. You self-host it for free with every
         feature, or use Coolify Cloud ($5/month for 2 servers + $3 per extra). Trade-offs: it needs
-        <a href="https://coolify.io/docs/start-with-self-hosted">2 GB RAM</a>, Swarm support is deprecated, and roles
-        are team-wide only.
+        <a href="https://coolify.io/docs/start-with-self-hosted">2 GB RAM</a>, and Swarm support is deprecated.
       </p>
 
       <h2>Dokploy</h2>
       <p>
         See also the shorter <a href="/compare/coolify-vs-dokploy">Coolify vs Dokploy</a> page. Dokploy is
         a self-hostable PaaS with a web UI, Docker Compose support, Docker Swarm clustering, Traefik, database and volume
-        backups, previews (GitHub), scheduled jobs, monitoring and notifications. Its free edition has per-member
-        permissions, and Enterprise adds SSO, SCIM, custom roles and audit logs. There's a managed Dokploy Cloud from
-        $4.50/month per server. Most of the code is Apache-2.0, and a <code>/proprietary</code> folder is
-        source-available. It needs 2 GB RAM and 30 GB disk.
+        backups, automatic previews for GitHub pull requests, a built-in MCP server, scheduled jobs, monitoring and notifications. Its free edition has per-member
+        permissions, and Enterprise adds SSO, SCIM, custom roles and audit logs. Dokploy Connect hosts the dashboard for your own
+        servers from $4.50/month per server. Dokploy Cloud includes a managed server from $19.99/month. Most of the code is Apache-2.0, and a <code>/proprietary</code> folder is
+        source-available. It needs 2 GB RAM and 30 GB disk for local builds, or 1 GB RAM with swap and 20 GB disk if you build elsewhere.
         (<a href="https://docs.dokploy.com/docs/core/installation">Dokploy docs</a>)
       </p>
 
       <h2>CapRover</h2>
       <p>
         A free, Apache-2.0 PaaS built on Docker, NGINX, Let's Encrypt and Docker Swarm, with a dashboard, a CLI
-        (<code>caprover deploy</code>), one-click apps, one-click rollbacks and NetData monitoring. Compose support is an
-        experimental subset, and backups don't cover volumes. A paid Pro plan adds build notifications, login alerts and
-        2FA. It documents the lowest RAM minimum of the dashboard tools here (1 GB).
+        (<code>caprover deploy</code>), one-click apps, rollbacks to retained images and NetData monitoring. Compose support is an
+        experimental subset, and backups don't cover databases or volumes. A paid Pro plan adds build notifications, login alerts and
+        2FA. It documents a 1 GB RAM minimum.
         (<a href="https://caprover.com/docs/get-started">CapRover docs</a>)
       </p>
 

@@ -5,7 +5,7 @@ import Faq from "../../components/Faq.astro";
 import TwoColTable from "../../components/TwoColTable.astro";
 import CompareCta from "../../components/CompareCta.astro";
 import CompareLinks from "../../components/CompareLinks.astro";
-import { correctionsUrl, lastVerified } from "../../data/paas-compare.js";
+import { coolifyBackups, coolifyDatabases, coolifyTemplates, correctionsUrl, lastVerified } from "../../data/paas-compare.js";
 
 const canonical = "https://coolify.io/compare/vercel-alternative";
 const title = "Coolify: open-source Vercel alternative";
@@ -17,7 +17,7 @@ const rows = [
     feature: "Hosting model",
     left: "Open-source software (Apache-2.0) you install. Self-host it, or use Coolify Cloud, which hosts the dashboard only.",
     right:
-      "Hosted platform. Vercel says it does not have an on-premise product. Enterprise Bring Your Own Cloud runs Functions as AWS Lambda in your AWS account. Vercel still routes requests, terminates TLS and serves static assets.",
+      "Hosted platform. Enterprise Bring Your Own Cloud runs Functions as AWS Lambda in your AWS account. Vercel still routes requests, terminates TLS and serves static assets.",
   },
   {
     feature: "Where the app runs",
@@ -27,21 +27,21 @@ const rows = [
   },
   {
     feature: "Git deploys",
-    left: "GitHub, GitLab, Bitbucket and Gitea, including self-hosted instances of those.",
+    left: "GitHub, GitLab, Bitbucket, Gitea and Forgejo.",
     right:
-      "GitHub, GitLab, Bitbucket and Azure DevOps. The CLI can deploy other Git providers. Docs also cover GitHub Enterprise Server, self-managed GitLab and Bitbucket Data Center.",
+      "GitHub, GitLab, Bitbucket, Origin (public beta) and Azure DevOps Pipelines. The CLI can deploy other Git providers. Docs also cover GitHub Enterprise Server, self-managed GitLab and Bitbucket Data Center.",
   },
   {
     feature: "Preview deployments",
-    left: "Preview deployments for GitHub, GitLab, Bitbucket and Gitea.",
+    left: "Preview deployments for GitHub, GitLab, Bitbucket, Gitea and Forgejo.",
     right:
-      "A preview deployment when you push a branch other than production, open a pull request on GitHub, GitLab or Bitbucket, or run the CLI without the production flag.",
+      "A preview deployment when you push a branch other than production, open a pull request on GitHub, GitLab, Bitbucket or Origin, or run the CLI without the production flag.",
   },
   {
     feature: "Databases and services",
-    left: "PostgreSQL, MySQL, MariaDB, MongoDB, Redis, KeyDB, Dragonfly and ClickHouse on your server, with scheduled backups to S3-compatible storage. 363 one-click service templates on 2026-10-19.",
+    left: `${coolifyDatabases} on your server. ${coolifyBackups} Coolify listed ${coolifyTemplates} one-click services on ${lastVerified}.`,
     right:
-      "The pricing page lists Blob object storage and marketplace integrations. Database hosting there is through those products and integrations.",
+      "Vercel Marketplace lets you provision databases from third-party providers. Vercel Blob stores files.",
   },
   {
     feature: "HTTPS",
@@ -53,7 +53,7 @@ const rows = [
     hint: `checked ${lastVerified}`,
     left: "Self-hosted is free and includes the same features as Cloud. Coolify Cloud is $5/month for 2 servers, plus $3/month per extra server. You also pay for the servers.",
     right:
-      "Hobby is $0/month and includes 1 developer seat. Pro lists a developer seat at $20/month, with unlimited viewer seats. Bandwidth, functions and other products have separate usage prices. Enterprise is custom.",
+      "Hobby is free for personal or non-commercial use and includes one developer seat. Standard Pro costs $20/month with one deploying seat, $20 in monthly usage credit and unlimited free viewers. Each additional paid seat costs $20/month. Extra usage is billed separately. Enterprise pricing is custom.",
   },
   {
     feature: "What you operate",
@@ -71,7 +71,7 @@ const faq = [
   {
     question: "Can I deploy a web app to Coolify the way I deploy to Vercel?",
     answer:
-      "Coolify deploys from GitHub, GitLab, Bitbucket and Gitea, and it builds with Nixpacks, Railpack, a Dockerfile or Docker Compose, or from a prebuilt image. Vercel deploys from GitHub, GitLab, Bitbucket and Azure DevOps, with preview deployments for non-production branches and pull requests. Coolify also creates preview deployments on its four Git providers.",
+      "Coolify builds from Git with Nixpacks, Railpack, a Dockerfile or Docker Compose. You can also deploy a prebuilt image. Both platforms support previews for GitHub, GitLab and Bitbucket. Coolify also supports previews on Gitea and Forgejo. Vercel supports Origin in public beta.",
   },
   {
     question: "Does Coolify include a global CDN?",
@@ -81,7 +81,7 @@ const faq = [
   {
     question: "How does Coolify pricing compare with Vercel?",
     answer:
-      "On 2026-10-19, Vercel Hobby was $0/month and a Pro developer seat was $20/month, with usage priced separately. Self-hosted Coolify was free. Coolify Cloud was $5/month for 2 servers plus $3/month per extra server, and you still pay the server provider. Check both pricing pages before you buy, because these numbers change.",
+      `On ${lastVerified}, Vercel Hobby was free. Standard Pro cost $20/month for one deploying seat and $20 in usage credit. Extra paid seats cost $20/month each. Usage beyond the included amounts costs extra. Self-hosted Coolify was free. Coolify Cloud cost $5/month for two servers plus $3/month per extra server. You pay for the servers separately.`,
   },
 ];
 
@@ -123,9 +123,8 @@ const articleSchema = {
 
       <h2>Hosting model</h2>
       <p>
-        Vercel is a managed platform. You connect a repository, and Vercel builds and serves the deployment. Their
-        knowledge base says Vercel does not have an on-premise product. Enterprise customers can use Bring Your Own
-        Cloud, which runs Vercel Functions as AWS Lambda functions in the customer's AWS account, while Vercel still
+        Vercel is a managed platform. You connect a repository, and Vercel builds and serves the deployment. Enterprise
+        customers can use Bring Your Own Cloud, which runs Vercel Functions as AWS Lambda functions in the customer's AWS account, while Vercel still
         routes requests and serves static assets. That is a different setup from installing a PaaS on a VPS.
       </p>
       <p>
@@ -174,9 +173,14 @@ const articleSchema = {
         <li><a href="https://vercel.com/pricing">vercel.com/pricing</a>: Hobby, Pro seats, HTTPS, Blob, marketplace integrations, usage prices.</li>
         <li><a href="https://vercel.com/docs/git">vercel.com/docs/git</a>: Git providers, preview and production deploys.</li>
         <li><a href="https://vercel.com/docs/deployments/environments">vercel.com/docs/deployments/environments</a>: preview environment rules.</li>
-        <li><a href="https://vercel.com/kb/guide/can-i-use-vercel-to-deploy-to-a-private-cloud">Vercel on private cloud</a>: no on-premise product.</li>
+        <li><a href="https://vercel.com/docs/plans/pro-plan">Standard Pro fees, seats and usage credit</a>.</li>
+        <li><a href="https://vercel.com/legal/terms">Hobby use restrictions</a>.</li>
+        <li><a href="https://vercel.com/docs/storage">Vercel Blob and Marketplace databases</a>.</li>
+        <li><a href="https://coolify.io/services">Coolify one-click services</a>.</li>
         <li><a href="https://vercel.com/docs/networking/bring-your-own-cloud">Bring Your Own Cloud</a>: Enterprise, AWS Lambda in your account.</li>
         <li><a href="https://vercel.com/kb/guide/vercel-vs-kubernetes">Vercel vs Kubernetes</a>: workload description.</li>
+        <li><a href="https://coolify.io/docs/databases/">Coolify database engines and scheduled backups</a>.</li>
+        <li><a href="https://coolify.io/docs/applications/sources/gitea">Gitea and Forgejo previews</a>.</li>
         <li><a href="https://coolify.io/pricing">coolify.io/pricing</a>: Cloud price and self-hosted features.</li>
         <li><a href="https://coolify.io/docs/start-with-self-hosted">Coolify server requirements</a>.</li>
         <li><a href="https://coolify.io/docs/applications/deployments/preview-deployments">Coolify preview deployments</a>.</li>
